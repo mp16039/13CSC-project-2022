@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <meta name="viewport" content="width=device-width, height=auto, user-scalable=1, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/light-mode.css') }}">
+
+<head>
+<title>{{ weekDay }}</title>
+</head>
+<body>
+<div id="topnav">
+    <div id="topleft">
+        <form method="POST">
+        <button name="backButton" value="redirect">< BACK</button>
+        </form>
+    </div>
+    <div id="title">
+    Add to {{ weekDay }}
+    </div>
+    <div id="topright">
+        <form method="POST">
+            <button name="dateTimeFormButton" value="submit">Done</button>
+        </form>        
+    </div>
+</div>
+
+<div id="body-text">
+    <div>
+        <div>
+            <form type="POST">
+            <input type="time" name="timeQuantity" min="09:00" max="18:00" required>
+            <select name="hours" multiple="multiple">
+                {% for hour in hourSet %}
+                <option value="{{ hour }}">{{ hour }}</option>
+                {% endfor %}
+            </select>
+                
+            <select name="minutes" multiple="multiple">
+                {% for minute in minuteSet %}
+                <option value="{{ minute }}">{{ minute }}</option>
+                {% endfor %}
+            </select>
+            <select name="meridiem">
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
+        </form>
+        </div>
+    </div>
+    <div class="container"> 
+        <div class="title">Water</div>
+        Quantity
+        <input name="waterQuantity" type="text"> 
+    </div>
+    <div class="container"> 
+        <div class="title">Storage 1</div>
+        Quantity
+        <input name="storage1Quantity" type="text"> 
+    </div>
+    <div class="container"> 
+        <div class="title">Storage 2</div>
+        Quantity
+        <input name="storage2Quantity" type="text"> 
+    </div>
+    <div class="container"> 
+        <div class="title">Storage 3</div>
+        Quantity
+        <input name="storage3Quantity" type="text"> 
+    </div>
+    <div class="container"> 
+        <div class="title">Storage 4</div>
+        Quantity
+        <input name="storage4Quantity" type="text"> 
+    </div>
+</div>
+
+<div id="bottomnav">
+    <form method="POST">
+    <button class="button1" type="submit" name="viewWeekButton" value="redirect">
+        <img src = "{{url_for('static', filename='Calendar_image.png')}}">
+        <h4>View page</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button2" type="submit" name="remoteButton" value="redirect">
+        <img  src = "{{url_for('static', filename='Remote_image.png')}}">
+        <h4>Remote</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button3" type="submit" name="activityButton" value="redirect">
+        <img src = "{{url_for('static', filename='Activity_image.png')}}">
+        <h4>Activity</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button4" type="submit" name="settingsButton" value="redirect">
+        <img src = "{{url_for('static', filename='Gear_image.png')}}">
+        <h4>Settings</h4>
+    </button>  
+    </form> 
+</div>
+
+</body>
+</html>
