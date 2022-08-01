@@ -1,0 +1,196 @@
+
+from flask import Flask, render_template, url_for, request, redirect
+import sqlite3
+
+app = Flask(__name__)
+
+
+###Custom Database functions###
+
+#Read all content from one table
+def readContent(table_name):
+    conn = sqlite3.connect(f'dateTime.db')
+    c = conn.cursor()
+    c.execute(f"""SELECT ID, hourQuantity, minuteQuantity, waterQuantity, storage1Quantity, storage2Quantity, storage3Quantity, storage4Quantity FROM '{table_name}'""")
+    result = c.fetchall()
+    c.close()
+    return result
+
+#Read one row by time recieved
+def getRowByTime(table_name, hourSelected, minuteSelected):
+   conn = sqlite3.connect(f'dateTime.db')
+   c = conn.cursor()
+   c.execute(f"""SELECT ID, hourQuantity, minuteQuantity, waterQuantity, storage1Quantity, storage2Quantity, storage3Quantity, storage4Quantity FROM '{table_name}' WHERE hourQuantity = '{hourSelected}' AND minuteQuantity = '{minuteSelected}'""")
+   result = c.fetchall()
+   c.close()
+   return result
+
+#Add row to a table
+def insertRow(table_name, list, items):
+   print("help")
+   conn = sqlite3.connect('dateTime.db')
+   c = conn.cursor()
+   c.execute(f"""INSERT INTO '{table_name}'
+            ({list[0]},{list[1]},{list[2]},{list[3]},{list[4]},{list[5]},{list[6]})
+            VALUES (?,?,?,?,?,?,?)""", (items[0],items[1],items[2],items[3],items[4],items[5],items[6]))
+   conn.commit()
+   c.close()
+
+#Update a row based on time intially added
+def updateRow(table_name, list, items, hourInitial, minuteInitial):
+   conn = sqlite3.connect('dateTime.db')
+   c = conn.cursor()
+   c.execute(f"""UPDATE '{table_name}' 
+                  SET  {list[0]} = ?,  {list[1]} = ?, {list[2]} = ?, {list[3]} = ?, {list[4]} = ?, {list[5]} = ?, {list[6]} = ? 
+                  WHERE {list[0]} = ? AND {list[1]} = ?""", (items[0],items[1],items[2],items[3],items[4],items[5],items[6],hourInitial,minuteInitial))
+   conn.commit()  
+   c.close()
+   
+ 
+
+
+###Custom Serverside functions###
+
+#checks if navigation buttons are pressed
+def navCheck():
+   dayPages = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+   parentPages = ['viewWeek', 'remote', 'activity', 'settings']
+   for item in parentPages:
+      if request.form.get(f'{item}Button') == 'redirect':
+         return redirect(url_for(f'{item}'))
+   for weekDay in dayPages:
+      if request.form.get(f'{weekDay}Button') == 'redirect':
+         return redirect(url_for('viewDay', weekDay=weekDay.capitalize()))
+   if request.form.get('homeButton') == 'redirect':
+         return redirect(url_for('viewWeek'))
+   else:
+      return 'null'
+
+#checks which viewDay buttons are pressed, parameter 'page' is linked with navCheck()
+def dayCheck(day, page):
+   if page !='null':
+      return page
+   if request.form.get('dateTimeFormButton') == 'edit':  
+      return 'edit'
+   if request.form.get('dateTimeFormButton') == 'add':  
+      return 'add'
+   if request.form.get('addButton') == 'redirect':
+      return redirect(url_for('addTime', weekDay=day.capitalize()))
+   if request.form.get('backButton') == 'redirect':
+      return redirect(url_for('viewDay', weekDay=day.capitalize()))
+   for row in readContent(day):
+      if request.form.get(f'editButton{row[1]}:{row[2]}') == 'redirect':
+         return redirect(url_for('editTime', weekDay=day.capitalize(), hourSelected=row[1] , minuteSelected=row[2]))
+   else:
+      return redirect(url_for('viewWeek'))
+
+#function to handle dateTimeForm
+def dateTimeForm(table_name, hourInitial, minuteInitial, page):
+   if page != 'edit' and page != 'add':
+      return page
+   list = ["hourQuantity", "minuteQuantity", "waterQuantity", "storage1Quantity", "storage2Quantity", "storage3Quantity", "storage4Quantity"]
+   items = []
+   for item in list:
+      try:
+         value = request.form.get(item)
+         items.append(value)
+      except:   
+         items.append('null')
+   if page == 'add':
+      insertRow(table_name, list, items)
+   if page == 'edit':
+      updateRow(table_name, list, items, hourInitial, minuteInitial) 
+   return redirect(url_for('viewDay', weekDay=table_name.capitalize()))
+
+#create time sets on request
+def timeSet(type):
+   if type == 'hours':
+      hourSet = [f'{i}' for i in range(1,24)]
+      return hourSet
+   elif type == 'minutes':
+      minuteSet =  [(str(i//10) + f'{i}'[-1]) for i in range(60)]
+      return minuteSet
+
+
+
+###main routine###
+
+#Return user to default page (viewWeek)
+@app.route('/')
+def default():
+      return redirect(url_for('viewWeek'))
+
+#view week route
+@app.route('/viewWeek', methods=['GET', 'POST'])
+def viewWeek():
+   if request.method == 'POST':
+      page = navCheck()
+      return page
+
+   elif request.method == 'GET':
+      return render_template('viewWeek.html')
+
+
+#view week > view day route
+@app.route('/viewDay/<weekDay>', methods=['GET', 'POST'])
+def viewDay(weekDay):
+   if request.method == 'POST':
+      page = dayCheck(weekDay, navCheck())
+      return page 
+
+   elif request.method == 'GET':
+      return render_template('viewDay.html', weekDay=weekDay, data=readContent(weekDay))
+
+
+#view day > 'add' route
+@app.route('/viewDay/<weekDay>/add', methods=['GET', 'POST'])
+def addTime(weekDay):
+   if request.method == 'POST':
+      page = dateTimeForm(weekDay, 'null', 'null', dayCheck(weekDay, navCheck()))
+      return page 
+
+   elif request.method == 'GET':
+      return render_template('dateTime.html', weekDay=weekDay, mode='add', hourSet=timeSet('hours'), minuteSet=timeSet('minutes'), hourSelected='12', minuteSelected='30')
+
+@app.route('/viewDay/<weekDay>/edit/<hourSelected>:<minuteSelected>', methods=['GET', 'POST'])
+def editTime(weekDay, hourSelected, minuteSelected):
+   if request.method == 'POST':
+      page = dateTimeForm(weekDay, hourSelected, minuteSelected, dayCheck(weekDay, navCheck()))
+      return page
+
+   elif request.method == 'GET':
+      return render_template('dateTime.html', weekDay=weekDay, mode='edit', data=getRowByTime(weekDay, hourSelected, minuteSelected), hourSet=timeSet('hours'), minuteSet=timeSet('minutes'), hourSelected=hourSelected, minuteSelected=minuteSelected)
+
+#remote route
+@app.route('/remote', methods=['GET', 'POST'])
+def remote():
+   if request.method == 'POST':
+      page = navCheck()
+      return page
+
+   elif request.method == 'GET':
+      return render_template('remote.html')
+
+#activity route
+@app.route('/activity', methods=['GET', 'POST'])
+def activity():
+   if request.method == 'POST':
+      page = navCheck()
+      return page
+
+   elif request.method == 'GET':
+      return render_template('activity.html')
+
+#settings route
+@app.route('/settings', methods=['GET', 'POST'])
+def settings():
+   if request.method == 'POST':
+      page = navCheck()
+      return page
+
+   elif request.method == 'GET':
+      return render_template('settings.html')
+
+#run server 
+if __name__ == '__main__':
+   app.run(host='0.0.0.0', port=80)
