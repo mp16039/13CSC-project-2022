@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+    <meta name="viewport" content="width=device-width, height=auto, user-scalable=1, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/light-mode.css') }}">
+
+
+<head>
+<title>{{ weekDay }}</title>
+</head>
+<body>
+<div id="topnav">
+    <div id="topleft">
+        <form method="POST">
+        <button name="backButton" value="redirect">< BACK</button>
+        </form>
+    </div>
+    <div id="title">
+    {{ mode}} to {{ weekDay }}
+    </div>
+    <div id="topright">
+        <form method="POST">
+        <button name="dateTimeFormButton" value="{{ mode }}">Done</button>       
+    </div>
+</div>
+
+<div id="body-text">
+    <div class="box">
+        <div id="group" class="simple-wheel-group" required="required">
+          <div id="hour" class="simple-wheel" required="required">
+            <ul>
+            {% for hour in hourSet %}
+                {% if hour == hourSelected %}
+                <li class="selected">{{ hour }}</li>
+                {% else %}
+                <li>{{ hour }}</li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+          </div>
+          <div id="separator" class="simple-wheel-separator">:</div>
+          <div id="minute" class="simple-wheel">
+            <ul>
+                {% for minute in minuteSet %}
+                {% if minute == minuteSelected %}
+                <li class="selected">{{ minute }}</li>
+                {% else %}
+                <li>{{ minute }}</li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+            </div>
+        </div>   
+    </div>
+    <input id="result_hour" name="hourQuantity" value=" {{ hourSelected }}" type="hidden">
+    <input id="result_minute" name="minuteQuantity" value=" {{ minuteSelected }}" type="hidden">
+    <div class="container"> 
+        <div class="title-bar">Water</div>
+        Quantity
+        <input name="waterQuantity" type="text" required="required" 
+        {% if mode == 'edit' %}
+            value="{{ data[0][3] }}"
+        {% endif %}
+        > 
+    </div>
+    <div class="container"> 
+        <div class="title-bar">Storage 1</div>
+        Quantity
+        <input name="storage1Quantity" type="text" required="required" 
+        {% if mode == 'edit' %}
+            value="{{ data[0][4] }}"
+        {% endif %}
+        > 
+    </div>
+    <div class="container"> 
+        <div class="title-bar">Storage 2</div>
+        Quantity
+        <input name="storage2Quantity" type="text" required="required"
+        {% if mode == 'edit' %}       
+        value="{{ data[0][5] }}"
+        {% endif %}        
+        > 
+    </div>
+    <div class="container"> 
+        <div class="title-bar">Storage 3</div>
+        Quantity
+        <input name="storage3Quantity" type="text" required="required" 
+        {% if mode == 'edit' %}   
+        value="{{ data[0][6] }}"
+        {% endif %}  
+        > 
+    </div>
+    <div class="container"> 
+        <div class="title-bar">Storage 4</div>
+        Quantity
+        <input name="storage4Quantity" type="text" required="required" 
+        {% if mode == 'edit' %}
+        value="{{ data[0][7] }}"
+        {% endif %} 
+        >     
+    </div>
+  </form>
+</div>
+
+<div id="bottomnav">
+    <form method="POST">
+    <button class="button1" type="submit" name="viewWeekButton" value="redirect">
+        <img src = "{{url_for('static', filename='Calendar_image.png')}}">
+        <h4>View page</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button2" type="submit" name="remoteButton" value="redirect">
+        <img  src = "{{url_for('static', filename='Remote_image.png')}}">
+        <h4>Remote</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button3" type="submit" name="activityButton" value="redirect">
+        <img src = "{{url_for('static', filename='Activity_image.png')}}">
+        <h4>Activity</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button4" type="submit" name="settingsButton" value="redirect">
+        <img src = "{{url_for('static', filename='Gear_image.png')}}">
+        <h4>Settings</h4>
+    </button>  
+    </form> 
+</div>
+
+
+<!-- jQuery -->
+<script src="{{ url_for('static',filename='/cdn/jquery-3.6.0.min.js') }}" type="text/javascript"></script>
+<!-- Simple Wheel Plugin -->
+<link rel="stylesheet" href="\static\styles\simple-wheel.min.css" />
+<script src="{{ url_for('static',filename='/js/simple-wheel.js') }}" type="text/javascript"></script>
+
+<script>
+$('#group .simple-wheel').on('select',function(e){
+  selectedItem = __SW__.getIndexAndValOfSelectedListItem(e.target);
+  const id = e.target.id
+  const text = `${selectedItem.value}`;  
+  $(`#result_${id}`).val(text);
+});
+</script>
+
+</body>
+</html>
