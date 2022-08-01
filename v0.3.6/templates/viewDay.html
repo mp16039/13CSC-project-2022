@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <meta name="viewport" content="width=device-width, height=auto, user-scalable=1, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/light-mode.css') }}">
+
+<head>
+<title>{{ weekDay }}</title>
+</head>
+
+<body>
+<form method="POST">
+<div id="topnav">
+    <div id="topleft">
+        <button class="button4" name="homeButton" value="redirect">< Back</button>
+    </div>
+    <div id="title">
+    <p>{{ weekDay }}</p>
+    </div>
+    <div id="topright">
+        <button class="button4" name="addButton" value="redirect">Add +</button>
+    </div>
+</div>
+</form>
+
+
+<div id="body-text">
+<form method="POST">
+<div class="horizontal-split">
+    {% for row in data: %}
+   
+    <div class="container">
+        <div class="title-bar">
+            {{ row[1] }}:{{ row[2] }}
+            <button class="button3" name="editButton{{ row[1] }}:{{ row[2] }}" value="redirect" style="float:right;">Edit ></button>
+            <button class="button3" name="deleteButton{{ row[1] }}:{{ row[2] }}" value="delete" style="float:right;">🗑️</button>
+        </div>
+        <div>WaterQty: {{ row[3] }}</div>
+        <div>Storage1Qty: {{ row[4] }}</div>
+        <div>Storage2Qty: {{ row[5] }}</div>
+        <div>Storage3Qty: {{ row[6] }}</div>
+        <div>Storage4Qty: {{ row[7] }}</div>
+    </div>
+    {% endfor %}
+</div>
+</form>
+</div>
+
+<div id="bottomnav">
+    <form method="POST">
+    <button class="button1-selected" type="submit" name="viewWeekButton" value="redirect">
+        <img src = "{{url_for('static', filename='Calendar_image.png')}}">
+        <h4>View page</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button1" type="submit" name="remoteButton" value="redirect">
+        <img  src = "{{url_for('static', filename='Remote_image.png')}}">
+        <h4>Remote</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button1" type="submit" name="activityButton" value="redirect">
+        <img src = "{{url_for('static', filename='Activity_image.png')}}">
+        <h4>Activity</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button1" type="submit" name="settingsButton" value="redirect">
+        <img src = "{{url_for('static', filename='Gear_image.png')}}">
+        <h4>Settings</h4>
+    </button>  
+    </form> 
+</div>
+
+<script>
+function openForm() {
+    document.getElementById("myForm").style.display = "block";
+}
+    
+function closeForm() {
+    document.getElementById("myForm").style.display = "none";
+}
+</script>
+
+</body>
+</html>

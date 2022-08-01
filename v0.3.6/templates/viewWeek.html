@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <meta name="viewport" content="width=device-width, height=auto, user-scalable=1, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/light-mode.css') }}">
+
+<head>
+<title>Welcome</title>
+</head>
+
+<body>
+<div id="topnav">
+    <div id="topleft">
+    </div>
+    <div id="title">
+    <p>Welcome back</p>
+    </div>
+    <div id="topright">
+    </div>
+</div>
+<form method="POST">
+<div id="body-text">
+    <div class="vertical-split">
+       
+        <button class="button1-selected" type="submit" name="viewWeekButton" value="redirect">
+            <img src = "{{url_for('static', filename='Calendar_image.png')}}">
+            <h4>View page</h4>
+        </button>
+        <button class="button1" type="submit" name="remoteButton" value="redirect">
+            <img  src = "{{url_for('static', filename='Remote_image.png')}}">
+            <h4>Remote</h4>
+        </button>
+        <button class="button1" type="submit" name="activityButton" value="redirect">
+            <img src = "{{url_for('static', filename='Activity_image.png')}}">
+            <h4>Activity</h4>
+        </button>
+        <button class="button1" type="submit" name="settingsButton" value="redirect">
+            <img src = "{{url_for('static', filename='Gear_image.png')}}">
+            <h4>Settings</h4>
+        </button>
+        
+    </div>
+    <h2>View week</h2>
+    <div class="vertical-split">
+        
+        <button class="button2" type="submit" name="sundayButton" value="redirect">Sunday</button>
+        <button class="button2" type="submit" name="mondayButton" value="redirect">Monday</button>   
+        <button class="button2" type="submit" name="tuesdayButton" value="redirect">Tuesday</button>   
+        <button class="button2" type="submit" name="wednesdayButton" value="redirect">Wednesday</button>   
+        <button class="button2" type="submit" name="thursdayButton" value="redirect">Thursday</button>   
+        <button class="button2" type="submit" name="fridayButton" value="redirect">Friday</button>  
+        <button class="button2" type="submit" name="saturdayButton" value="redirect">Saturday</button>  
+          
+    </div>
+</div>
+</form> 
+
+<div id="bottomnav">
+    <form method="POST">
+    <button class="button1-selected" type="submit" name="viewWeekButton" value="redirect">
+        <img src = "{{url_for('static', filename='Calendar_image.png')}}">
+        <h4>View page</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button1" type="submit" name="remoteButton" value="redirect">
+        <img  src = "{{url_for('static', filename='Remote_image.png')}}">
+        <h4>Remote</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button1" type="submit" name="activityButton" value="redirect">
+        <img src = "{{url_for('static', filename='Activity_image.png')}}">
+        <h4>Activity</h4>
+    </button>
+    </form>
+    <form method="POST">
+    <button class="button1" type="submit" name="settingsButton" value="redirect">
+        <img src = "{{url_for('static', filename='Gear_image.png')}}">
+        <h4>Settings</h4>
+    </button>  
+    </form> 
+</div>
+
+</body>
+</html>
