@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <meta name="viewport" content="width=device-width, height=auto, user-scalable=1, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/light-mode.css') }}">
+
+<head>
+<title>Login</title>
+</head>
+
+<body>
+<div id="topnav">
+    <div id="topleft">
+    </div>
+    <div id="title">
+    <p>Login</p>
+    </div>
+    <div id="topright">
+    </div>
+</div>
+
+<form method="POST">
+<div id="body-text">
+    <div class="horizontal-split">
+        <label>Username:</label>
+        <input type="text" name="username" placeholder="insert username">
+        <label>Password:</label>
+        <input type="text" name="password" placeholder="insert password">
+        <button class="button2" name="submitButton" value="submit">Enter</button>      
+    </div>
+</div>
+</form>
+
+<div id="bottomnav">
+</div>
+
+</body>
+</html>
